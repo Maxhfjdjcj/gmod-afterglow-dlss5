@@ -4,17 +4,36 @@
 
 [**Download GMod-Afterglow.exe**](https://github.com/Maxhfjdjcj/gmod-afterglow-dlss5/releases/latest/download/GMod-Afterglow.exe) · [Русская инструкция](README.ru.md) · [Download sources](#download-sources)
 
+## In-game comparison
+
+| DLSS 5 on · current settings | DLSS off |
+| :---: | :---: |
+| [![Scene with DLSS 5 enabled](screenshots/dlss5-on.png)](screenshots/dlss5-on.png) | [![Same scene with DLSS disabled](screenshots/dlss-off.png)](screenshots/dlss-off.png) |
+
+Click either screenshot to open the original (2559 × 1439). Compare the shadow on the concrete, the wall colors and the reflections on the water. The camera angles differ slightly, and the shots do not isolate DLSS 5 from other graphics settings.
+
+## System requirements
+
+| Component | RTX installation |
+| --- | --- |
+| OS and launcher | Windows x64, .NET Framework 4.8, Windows PowerShell 5.1 and `curl.exe` |
+| GPU | This build targets GeForce RTX 50 with an [NGX Neural Rendering](https://github.com/wilsjo2/OptiScaler-DLSSNR-PreSR-Multipass/blob/v0.10.3.3/INSTALL-DLSSNR.md) capable driver. Earlier GPU generations are unverified. |
+| Game | Steam, Garry’s Mod x64 on the [default branch](https://github.com/sambow23/SourcePT#garrys-mod-installation-instructions), write access to the game folder |
+| Network and storage | About 1.83 GB of downloads in the local app data cache and 2.87 GB in the game folder. Allow 6 GB free if both share a drive, in addition to the game and add-ons. |
+
+**Example system:** GeForce RTX 5070 Ti with 16 GB VRAM, 32 GB RAM, 2560 × 1440 game resolution. Minimum CPU and RAM requirements have not been established.
+
+Use only in local single-player. Avoid anti-cheat servers with graphics mods active. Run clean GMod once and close it before installation. Setup stops if it detects conflicting graphics mods.
+
+## Launcher
+
 ![GMod Afterglow launcher with an example Steam folder](launcher/preview.png)
 
 Open the standalone launcher, check the detected game folder, select **RTX** and confirm the installation. Keep the executable to switch graphics modes later. The green label shows the active mode on disk. Select the other card and click **Switch** to apply it, then **Play GMod** to launch Steam. Close GMod before changing modes.
 
-The app includes English and Russian, download progress and a **Details** log. It uses Windows PowerShell 5.1 and .NET Framework 4.8. The EXE is unsigned. Compare its SHA-256 with the release notes or build from source with Windows PowerShell using `launcher\Build.ps1`. The app stops if the pinned SourcePT nightly has changed. Only the manual ZIP workflow offers a separate opt-in for a newer nightly.
+The app includes English and Russian, download progress and a **Details** log. The EXE is unsigned. Compare its SHA-256 with the release notes or build from source with Windows PowerShell using `launcher\Build.ps1`. The app stops if the pinned SourcePT nightly has changed. Only the manual ZIP workflow offers a separate opt-in for a newer nightly.
 
 [Alternative ZIP installer](https://github.com/Maxhfjdjcj/gmod-afterglow-dlss5/releases/latest/download/GMod-Afterglow.zip)
-
-> **Experimental · Windows x64 · RTX 50 target · local single-player only**
->
-> Start with a clean Steam installation on the default branch. Run vanilla GMod once, then close it. You need Windows PowerShell 5.1, curl.exe, a compatible NVIDIA driver with NGX Neural Rendering support, a writable game folder and internet access. Do not use graphics injection mods on anti-cheat servers.
 
 ## ZIP installation
 
