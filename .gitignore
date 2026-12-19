@@ -1,0 +1,14 @@
+*.dll
+*.exe
+*.log
+*.mdmp
+*.zip
+*.gma
+*.off
+*.remix-off
+*.optiscaler-off
+*.bak
+*.vtf
+OptiScaler.ini
+state.conf
+Backup/
