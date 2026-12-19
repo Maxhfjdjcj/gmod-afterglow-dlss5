@@ -22,6 +22,16 @@ function Confirm-FileHash($path,$expected){
 $stock="81D05BE4DBA509AD9686A279B59509326AB9EFB837792961B75D8557BBCEF373"
 $mod="D8EBB7B94842778182FEFDFA572F4A33866C05087017461D55342C494E343CF5"
 $opt="AB4723A80A1A96986B16185DE816DB7171DC7BE967A9E77D04FDB6E4AAE71186"
+$record=Join-Path $GameDir 'Afterglow\installed.json'
+if (Test-Path -LiteralPath $record) {
+    $manifest=Get-Content -LiteralPath $record -Raw | ConvertFrom-Json
+    foreach ($key in 'stock','mod','opt') {
+        if ($manifest.$key -notmatch '^[0-9a-f]{64}$') { throw 'Invalid installation record' }
+    }
+    $stock=$manifest.stock
+    $mod=$manifest.mod
+    $opt=$manifest.opt
+}
 Confirm-FileHash $orig $stock
 if(Test-Path $proxy){
  Confirm-FileHash $api $stock
@@ -53,5 +63,3 @@ if(Test-Path $proxy){
 if($Mode -eq "Classic"){Confirm-FileHash $api $stock; Confirm-FileHash $off $opt; Confirm-FileHash $proxy $mod}
 else {Confirm-FileHash $api $mod; Confirm-FileHash $loader $opt}
 Write-Host "GMod $Mode ready. Launch from Steam."
-
-
