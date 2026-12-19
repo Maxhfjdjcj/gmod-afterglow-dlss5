@@ -1,6 +1,6 @@
-param([ValidateSet("Classic","RTX")] [Parameter(Mandatory)][string]$Mode, [string]$GameDir)
+param([ValidateSet("Classic","RTX","Status")] [Parameter(Mandatory)][string]$Mode, [string]$GameDir)
 $ErrorActionPreference="Stop"
-if(Get-Process -Name gmod,gmod_win64 -ErrorAction SilentlyContinue){throw "Close Garry's Mod first."}
+if($Mode -ne "Status" -and (Get-Process -Name gmod,gmod_win64 -ErrorAction SilentlyContinue)){throw "Close Garry's Mod first."}
 if (!$GameDir) {
     $GameDir = Split-Path $PSScriptRoot -Parent
     if (!(Test-Path -LiteralPath (Join-Path $GameDir 'gmod_win64.exe'))) {
@@ -38,6 +38,7 @@ if(Test-Path $proxy){
  Confirm-FileHash $proxy $mod
  Confirm-FileHash $off $opt
  if(Test-Path $loader){throw "Unexpected loader"}
+ if($Mode -eq "Status"){ Write-Output "MODE Classic"; return }
  if($Mode -eq "RTX"){
   if(Test-Path "$api.stock-copy"){throw "Unexpected stock copy"}
   Move-Item $off $loader
@@ -50,6 +51,7 @@ if(Test-Path $proxy){
  Confirm-FileHash $api $mod
  Confirm-FileHash $loader $opt
  if(Test-Path $off){throw "Unexpected backup"}
+ if($Mode -eq "Status"){ Write-Output "MODE RTX"; return }
  if($Mode -eq "Classic"){
   $tmp="$api.switching"
   if(Test-Path $tmp){throw "Unexpected temp file"}

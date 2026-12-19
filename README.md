@@ -2,13 +2,21 @@
 
 **Install path tracing and experimental DLSS 5 Neural Rendering for Garry’s Mod.** Switch back to classic Source graphics when you want to play without the extra rendering load.
 
-[Download installer ZIP](https://github.com/Maxhfjdjcj/gmod-afterglow-dlss5/releases/latest/download/GMod-Afterglow.zip) · [Русская инструкция](README.ru.md) · [Download sources](#download-sources)
+[**Download GMod-Afterglow.exe**](https://github.com/Maxhfjdjcj/gmod-afterglow-dlss5/releases/latest/download/GMod-Afterglow.exe) · [Русская инструкция](README.ru.md) · [Download sources](#download-sources)
+
+![GMod Afterglow launcher with an example Steam folder](launcher/preview.png)
+
+Open the standalone launcher, check the detected game folder, select **RTX** and confirm the installation. Keep the executable to switch graphics modes later. The green label shows the active mode on disk. Select the other card and click **Switch** to apply it, then **Play GMod** to launch Steam. Close GMod before changing modes.
+
+The app includes English and Russian, download progress and a **Details** log. It uses Windows PowerShell 5.1 and .NET Framework 4.8. The EXE is unsigned. Compare its SHA-256 with the release notes or build from source with Windows PowerShell using `launcher\Build.ps1`. The app stops if the pinned SourcePT nightly has changed. Only the manual ZIP workflow offers a separate opt-in for a newer nightly.
+
+[Alternative ZIP installer](https://github.com/Maxhfjdjcj/gmod-afterglow-dlss5/releases/latest/download/GMod-Afterglow.zip)
 
 > **Experimental · Windows x64 · RTX 50 target · local single-player only**
 >
 > Start with a clean Steam installation on the default branch. Run vanilla GMod once, then close it. You need Windows PowerShell 5.1, curl.exe, a compatible NVIDIA driver with NGX Neural Rendering support, a writable game folder and internet access. Do not use graphics injection mods on anti-cheat servers.
 
-## Install
+## ZIP installation
 
 1. Extract the **whole ZIP** to a separate folder and double-click **Install.cmd**.
 2. Check the detected folder, then type **Y** and press Enter. If Steam detection fails, paste the path containing gmod_win64.exe.

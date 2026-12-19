@@ -33,11 +33,12 @@ function Assert-Publisher($file,$company) {
 }
 function Digest($file) { (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash }
 function Get-Package($name,$url,$hash) {
+    Write-Host "STEP $name"
     $path = Join-Path $CacheDir "$name-$hash.zip"
     if (!(Test-Path -LiteralPath $path)) {
         Write-Host "Downloading $name from $url"
         $part = "$path.part"
-        & "$env:SystemRoot\System32\curl.exe" -fL --retry 3 --proto '=https' --proto-redir '=https' -o $part $url
+        & "$env:SystemRoot\System32\curl.exe" -fsSL --retry 3 --proto '=https' --proto-redir '=https' -o $part $url
         if ($LASTEXITCODE -ne 0) { throw "Download failed: $name" }
         if ((Digest $part) -ne $hash) { throw "Unexpected download: $name. No installation performed." }
         [IO.File]::Move($part,$path)
@@ -146,14 +147,18 @@ $done=New-Object 'System.Collections.Generic.Stack[string]'
 $keep=$false
 try {
     Write-Host 'Preparing files...'
+    Write-Host "STEP unpack-source"
     Expand-Selected $src source
+    Write-Host "STEP unpack-opti"
     Expand-Selected $opti opti
+    Write-Host "STEP unpack-nr"
     Expand-Selected $nr nr
     if ((Digest "$stage\nvngx_dlssnr.dll") -ne '2bc19bc09a7b89dd44f73e2ac0108fcc586e2154bdd0830f242f4f040e28789f') { throw 'Unknown NR runtime' }
     Assert-Publisher "$stage\nvngx_dlssnr.dll" 'CN=NVIDIA Corporation,'
     foreach ($file in @('bin\win64\openremix\remix.dll','bin\win64\openremix\dlss\310.9.1\nvngx_dlss.dll','bin\win64\openremix\dlss\310.9.1\nvngx_dlssd.dll')) {
         if (!(Test-Path -LiteralPath "$stage\$file" -PathType Leaf)) { throw "Missing $file" }
     }
+    Write-Host "STEP configure"
     Set-Options "$stage\OptiScaler.ini"
     [void][IO.Directory]::CreateDirectory("$stage\openremix\profiles")
     [void][IO.Directory]::CreateDirectory("$stage\Afterglow")
@@ -166,6 +171,7 @@ try {
     @('[InternetShortcut]','URL=steam://run/4000//-nod3d9ex/') | Set-Content -LiteralPath "$stage\Afterglow\Play.url" -Encoding ASCII
     Assert-Closed
     if ((Digest "$GameDir\$api") -ne $stock) { throw 'Game changed during setup' }
+    Write-Host "STEP apply"
     foreach ($item in $items) {
         if (Test-Path -LiteralPath "$GameDir\$item") { throw "Conflict: $item" }
         Move-Item -LiteralPath "$stage\$item" -Destination "$GameDir\$item"

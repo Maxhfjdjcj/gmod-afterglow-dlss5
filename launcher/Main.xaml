@@ -1,0 +1,66 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="GMod Afterglow" Width="760" Height="602" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="NoResize" Background="#10121B" Foreground="#F6F5FA" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Foreground" Value="#F6F5FA"/><Setter Property="Background" Value="#202431"/>
+   <Setter Property="BorderBrush" Value="#363947"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Name="B" Background="{TemplateBinding Background}" CornerRadius="9" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value=".83"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="White"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value=".6"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value=".48"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="TextBlock" x:Key="Label" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"><Setter Property="Foreground" Value="#AAAFC4"/><Setter Property="FontSize" Value="12"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform">
+ <Grid Width="760" Height="602" Background="#10121B">
+  <Canvas Name="Hero" Height="172" VerticalAlignment="Top" ClipToBounds="True">
+   <Canvas.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.2"><GradientStop Color="#1C1B30" Offset="0"/><GradientStop Color="#433161" Offset=".55"/><GradientStop Color="#A55072" Offset="1"/></LinearGradientBrush></Canvas.Background>
+   <Ellipse Width="410" Height="410" Canvas.Left="370" Canvas.Top="-98"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#FF884E"/><GradientStop Color="#00FF7940" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+   <Ellipse Width="129" Height="129" Canvas.Left="510" Canvas.Top="32"><Ellipse.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#FFE6A5"/><GradientStop Color="#FF745D" Offset=".85"/></LinearGradientBrush></Ellipse.Fill></Ellipse>
+   <Path Fill="#674062" Data="M240,152 L368,92 408,102 442,84 498,118 524,109 568,132 659,71 683,78 731,51 760,60 760,172 240,172Z"/>
+   <Path Fill="#342941" Data="M260,171 L370,120 417,134 460,107 510,134 558,146 628,115 666,126 719,90 760,80 760,172Z"/>
+   <Path Fill="#191927" Data="M280,172 L420,145 448,153 472,145 472,128 491,128 491,140 515,140 515,110 523,110 523,101 532,101 532,114 539,114 539,143 550,143 550,133 569,133 569,150 588,150 588,120 607,120 607,142 642,142 642,116 662,116 662,137 760,103 760,172Z"/>
+   <Path Stroke="#211D32" StrokeThickness="2" Data="M596,120 L596,71 600,71 602,120 M583,82 L647,82 600,71 583,82 M635,82 L635,100 M634,100 L636,100 636,105 634,105Z"/>
+   <Path Fill="#FFBB82" Data="M519,117h3v3h-3Z M526,117h3v3h-3Z M526,123h3v3h-3Z M593,125h4v2h-4Z M599,125h4v2h-4Z M649,121h6v3h-6Z"/>
+   <Path Fill="#10121B" Data="M0,151 L260,152 348,138 423,159 526,155 569,164 675,143 760,127 760,172 0,172Z"/>
+   <TextBlock Text="G A R R Y ’ S   M O D     /     0.3.0" Canvas.Left="36" Canvas.Top="29" Foreground="#FFC5A7" FontWeight="SemiBold" FontSize="12"/>
+   <TextBlock Text="Afterglow" FontSize="47" FontWeight="Bold" Canvas.Left="33" Canvas.Top="43"/>
+   <TextBlock Text="DLSS 5    +    RTX Path Tracing" Canvas.Left="36" Canvas.Top="113" Foreground="#DAD5EA" FontSize="15"/>
+  </Canvas>
+  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,14,0">
+   <Button Name="Lang" Width="44" Height="30" FontSize="12" Background="#66121925" BorderThickness="0"/>
+   <Button Name="Min" Content="—" Width="34" Height="30" Margin="6,0" Background="#66121925" BorderThickness="0"/>
+   <Button Name="Quit" Content="×" FontSize="20" Width="34" Height="30" Background="#66121925" BorderThickness="0"/>
+  </StackPanel>
+  <StackPanel Margin="36,192,36,0">
+   <Grid><TextBlock Name="FolderLabel" Style="{StaticResource Label}"/><TextBlock Name="State" FontSize="13" Foreground="#84E4C0" HorizontalAlignment="Right"/></Grid>
+   <Grid Height="42" Margin="0,8,0,20"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="112"/></Grid.ColumnDefinitions>
+    <Border Background="#191C28" CornerRadius="8" BorderBrush="#323543" BorderThickness="1" Padding="13,0">
+     <TextBox Name="Folder" Background="Transparent" BorderThickness="0" Foreground="#ECECF6" CaretBrush="White" VerticalContentAlignment="Center" FontSize="13"/>
+    </Border><Button Grid.Column="1" Name="Browse" Margin="9,0,0,0"/>
+   </Grid>
+   <TextBlock Name="ModeLabel" Style="{StaticResource Label}"/>
+   <Grid Height="102" Margin="0,9,0,25"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Button Name="Classic" HorizontalContentAlignment="Stretch" Padding="17,0" BorderThickness="1.5">
+     <StackPanel><Grid><TextBlock Text="Classic" FontSize="21" FontWeight="SemiBold"/><TextBlock Name="ClassicMark" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="19"/></Grid>
+     <TextBlock Name="ClassicText" Foreground="#BBC1D3" Margin="0,6,0,0" FontSize="13"/></StackPanel>
+    </Button>
+    <Button Grid.Column="2" Name="RTX" HorizontalContentAlignment="Stretch" Padding="17,0" BorderThickness="1.5">
+     <StackPanel><Grid><TextBlock Text="RTX" FontSize="21" FontWeight="SemiBold"/><TextBlock Name="RTXMark" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="19"/></Grid>
+     <TextBlock Name="RTXText" Foreground="#BBC1D3" Margin="0,6,0,0" FontSize="13"/></StackPanel>
+    </Button>
+   </Grid>
+   <Grid Height="22"><TextBlock Name="Info" TextTrimming="CharacterEllipsis" MaxWidth="580" HorizontalAlignment="Left"/><TextBlock Name="Pct" HorizontalAlignment="Right" Foreground="#FFB58D"/></Grid>
+   <Grid Height="6" Margin="0,8,0,18" ClipToBounds="True"><Border CornerRadius="3" Background="#303343"/><Border Name="Fill" Width="0" CornerRadius="3" HorizontalAlignment="Left"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#EE7499"/><GradientStop Color="#FFB071" Offset="1"/></LinearGradientBrush></Border.Background></Border></Grid>
+   <Button Name="Action" Background="#FFAB7B" Foreground="#271819" FontWeight="SemiBold" FontSize="16" Height="48" BorderThickness="0"/>
+   <Grid Margin="0,17,0,0"><TextBlock Name="Note" FontSize="12" Foreground="#A5ABC0" VerticalAlignment="Center"/><Button Name="Details" HorizontalAlignment="Right" Background="Transparent" BorderThickness="0" Foreground="#FFBC98" FontSize="12" Padding="5,2"/></Grid>
+  </StackPanel>
+ </Grid>
+ </Viewbox>
+</Window>
